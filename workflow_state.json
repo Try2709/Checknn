@@ -1,0 +1,37 @@
+{
+  "agents": {
+    "reminder_agent": {
+      "agent_id": "69a7168b9c200ce9249ff614",
+      "name": "Reminder Agent",
+      "has_schedule": true,
+      "schedule_id": "69a7169425d4d77f733096ed"
+    },
+    "video_gen_agent": {
+      "agent_id": "69a7168b9c200ce9249ff616",
+      "name": "Video Generation Agent",
+      "has_schedule": false
+    },
+    "youtube_pub_agent": {
+      "agent_id": "69a7168bb0a89f2eb53b578c",
+      "name": "YouTube Publisher Agent",
+      "has_schedule": true,
+      "schedule_id": "69a7169525d4d77f733096ee"
+    }
+  },
+  "schedules": {
+    "reminder_schedule": {
+      "schedule_id": "69a7169425d4d77f733096ed",
+      "agent_id": "69a7168b9c200ce9249ff614",
+      "cron_expression": "30 12 * * *",
+      "timezone": "Asia/Kolkata",
+      "is_active": false
+    },
+    "publisher_schedule": {
+      "schedule_id": "69a7169525d4d77f733096ee",
+      "agent_id": "69a7168bb0a89f2eb53b578c",
+      "cron_expression": "30 14 * * *",
+      "timezone": "Asia/Kolkata",
+      "is_active": false
+    }
+  }
+}

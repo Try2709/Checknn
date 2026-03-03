@@ -1,0 +1,12 @@
+{
+  "agent_name": "Reminder Agent",
+  "agent_id": "69a7168b9c200ce9249ff614",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "reminder_title": "string",
+    "reminder_message": "string",
+    "date": "string"
+  }
+}

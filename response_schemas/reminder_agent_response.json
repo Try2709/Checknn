@@ -1,0 +1,18 @@
+{
+  "agent_name": "Reminder Agent",
+  "agent_id": "69a7168b9c200ce9249ff614",
+  "description": "Sends a daily in-app notification at 6 PM IST reminding the user to submit their video topic/idea for the day",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "reminder_title": "string",
+    "reminder_message": "string",
+    "date": "string"
+  },
+  "example_response": {
+    "reminder_title": "sample string",
+    "reminder_message": "sample string",
+    "date": "sample string"
+  }
+}

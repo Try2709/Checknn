@@ -1,0 +1,16 @@
+{
+  "agent_name": "YouTube Publisher Agent",
+  "agent_id": "69a7168bb0a89f2eb53b578c",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "youtube_url": "string",
+    "upload_status": "string",
+    "published_at": "string",
+    "visibility": "string",
+    "video_id": "string",
+    "channel_name": "string",
+    "warnings": "array of strings"
+  }
+}

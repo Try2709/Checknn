@@ -1,0 +1,42 @@
+{
+  "agent_name": "Video Generation Agent",
+  "agent_id": "69a7168b9c200ce9249ff616",
+  "description": "Takes the user's submitted idea, generates a detailed video script and scene descriptions, then produces animated video content. Returns the video preview URL and suggested title/description/tags",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "title": "string",
+    "description": "string",
+    "tags": [
+      "string"
+    ],
+    "script": [
+      {
+        "scene_number": "number",
+        "narration": "string",
+        "visual_description": "string"
+      }
+    ],
+    "video_url": "string",
+    "duration_estimate": "string",
+    "thumbnail_suggestion": "string"
+  },
+  "example_response": {
+    "title": "sample string",
+    "description": "sample string",
+    "tags": [
+      "sample string"
+    ],
+    "script": [
+      {
+        "scene_number": 0,
+        "narration": "sample string",
+        "visual_description": "sample string"
+      }
+    ],
+    "video_url": "sample string",
+    "duration_estimate": "sample string",
+    "thumbnail_suggestion": "sample string"
+  }
+}

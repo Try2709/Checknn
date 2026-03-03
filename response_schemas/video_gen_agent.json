@@ -1,0 +1,16 @@
+{
+  "agent_name": "Video Generation Agent",
+  "agent_id": "69a7168b9c200ce9249ff616",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "title": "string",
+    "description": "string",
+    "tags": "array of strings",
+    "script": "array of {scene_number, narration, visual_description}",
+    "video_url": "string",
+    "duration_estimate": "string",
+    "thumbnail_suggestion": "string"
+  }
+}

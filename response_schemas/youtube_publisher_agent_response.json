@@ -1,0 +1,30 @@
+{
+  "agent_name": "YouTube Publisher Agent",
+  "agent_id": "69a7168bb0a89f2eb53b578c",
+  "description": "Takes the generated video file, title, description, and tags, and publishes it to YouTube via the YouTube Data API. Confirms successful upload and returns the YouTube video link",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "youtube_url": "string",
+    "upload_status": "string",
+    "published_at": "string",
+    "visibility": "string",
+    "video_id": "string",
+    "channel_name": "string",
+    "warnings": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "youtube_url": "sample string",
+    "upload_status": "sample string",
+    "published_at": "sample string",
+    "visibility": "sample string",
+    "video_id": "sample string",
+    "channel_name": "sample string",
+    "warnings": [
+      "sample string"
+    ]
+  }
+}
