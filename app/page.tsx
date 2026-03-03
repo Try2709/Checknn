@@ -8,11 +8,13 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { FiHome, FiSend, FiVideo, FiList, FiCalendar, FiBell, FiActivity, FiLoader } from 'react-icons/fi'
+import { RiYoutubeFill } from 'react-icons/ri'
 import DashboardSection from './sections/DashboardSection'
 import SubmitIdeaSection from './sections/SubmitIdeaSection'
 import VideoPreviewSection from './sections/VideoPreviewSection'
 import HistorySection from './sections/HistorySection'
 import ScheduleSection from './sections/ScheduleSection'
+import YouTubeChannelSection from './sections/YouTubeChannelSection'
 
 // Agent IDs
 const REMINDER_AGENT_ID = '69a7168b9c200ce9249ff614'
@@ -25,6 +27,7 @@ const LS_ACTIVITIES = 'videoCreator_activities'
 const LS_CURRENT_VIDEO = 'videoCreator_generatedVideo'
 const LS_PUBLISH_RESULT = 'videoCreator_publishResult'
 const LS_CURRENT_IDEA = 'videoCreator_currentIdea'
+const LS_YOUTUBE_CHANNEL = 'videoCreator_youtubeChannel'
 
 // Interfaces
 interface ScriptScene {
@@ -84,6 +87,7 @@ const NAV_ITEMS = [
   { key: 'submit', label: 'Submit Idea', icon: FiSend },
   { key: 'preview', label: 'Video Preview', icon: FiVideo },
   { key: 'history', label: 'History', icon: FiList },
+  { key: 'youtube', label: 'YouTube Channel', icon: RiYoutubeFill },
   { key: 'schedules', label: 'Schedules', icon: FiCalendar },
 ]
 
@@ -348,7 +352,11 @@ export default function Page() {
     setIsPublishing(true)
     setPublishError(null)
     setActiveAgentId(YOUTUBE_PUB_AGENT_ID)
-    const message = `Publish video to YouTube with title: "${title}", description: "${description}", tags: ${JSON.stringify(tags)}${videoData?.video_url ? `, video_url: ${videoData.video_url}` : ''}`
+    const channelConfig = lsGet<{ channelUrl?: string; channelName?: string; email?: string } | null>(LS_YOUTUBE_CHANNEL, null)
+    const channelInfo = channelConfig
+      ? `, channel_url: "${channelConfig.channelUrl}", channel_name: "${channelConfig.channelName}", account_email: "${channelConfig.email}"`
+      : ''
+    const message = `Publish video to YouTube with title: "${title}", description: "${description}", tags: ${JSON.stringify(tags)}${videoData?.video_url ? `, video_url: ${videoData.video_url}` : ''}${channelInfo}`
     const result = await callAIAgent(message, YOUTUBE_PUB_AGENT_ID)
     if (result.success) {
       const data = parseAgentResult(result)
@@ -528,6 +536,9 @@ export default function Page() {
                   onClearHistory={handleClearHistory}
                   onViewVideo={handleViewHistoryItem}
                 />
+              )}
+              {activeSection === 'youtube' && (
+                <YouTubeChannelSection />
               )}
               {activeSection === 'schedules' && (
                 <ScheduleSection />
